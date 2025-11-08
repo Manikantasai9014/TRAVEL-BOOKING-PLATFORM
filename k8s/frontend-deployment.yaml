@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: travelsathi-frontend
+  namespace: travelsathi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: travelsathi-frontend
+  template:
+    metadata:
+      labels:
+        app: travelsathi-frontend
+    spec:
+      containers:
+        - name: travelsathi-frontend
+          image: YOUR_REGISTRY/your-username/travelsathi-frontend:latest
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: travelsathi-frontend
+  namespace: travelsathi
+spec:
+  selector:
+    app: travelsathi-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP

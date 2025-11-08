@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: travelsathi-backend
+  namespace: travelsathi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: travelsathi-backend
+  template:
+    metadata:
+      labels:
+        app: travelsathi-backend
+    spec:
+      containers:
+        - name: travelsathi-backend
+          image: YOUR_REGISTRY/your-username/travelsathi-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            # Example envs - replace or add ConfigMap/Secrets as required
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: travelsathi-backend
+  namespace: travelsathi
+spec:
+  selector:
+    app: travelsathi-backend
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
